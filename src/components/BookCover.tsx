@@ -5,6 +5,7 @@ const coverById: Readonly<Record<string, string>> = {
   fahrenheit: 'flame',
   sapiens: 'fossil',
   aviator: 'airplane',
+  gatsby: 'alley',
   dune: 'dune',
 };
 
