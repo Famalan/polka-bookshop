@@ -1,9 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { App } from './App';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Контейнер приложения не найден');
 
 createRoot(root).render(
-  <StrictMode><main><h1>Полка</h1></main></StrictMode>,
+  <StrictMode><App /></StrictMode>,
 );
