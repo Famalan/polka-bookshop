@@ -10,10 +10,14 @@ export function CheckoutPage() {
   useTitle('Оформление заказа');
   const { cart, placeOrder } = useShop();
   const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
   const navigate = useNavigate();
 
-  function submit(customer: Customer) {
-    const result = placeOrder(customer);
+  async function submit(customer: Customer) {
+    setPending(true);
+    setError(null);
+    const result = await placeOrder(customer);
+    setPending(false);
     if ('error' in result) setError(result.error);
     else void navigate('/order/' + result.id);
   }
@@ -25,7 +29,7 @@ export function CheckoutPage() {
       <Link to={cart.lines.length ? '/cart' : '/'}>{cart.lines.length ? 'Вернуться в корзину' : 'Перейти в каталог'}</Link>
     </p>}
     <div className="purchase-layout">
-      <CheckoutForm disabled={!cart.canCheckout} placeOrder={submit} orderError={error} />
+      <CheckoutForm disabled={!cart.canCheckout || pending} placeOrder={submit} orderError={error} />
       <OrderTotals totals={cart.totals} />
     </div>
   </div>;

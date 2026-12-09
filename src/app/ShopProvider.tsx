@@ -7,6 +7,15 @@ import { ShopContext } from './shop';
 
 const SAVE_ERROR = 'Не удалось сохранить данные в браузере. Попробуйте ещё раз.';
 
+async function writeWithLock<T>(write: () => T, fallback: T): Promise<T> {
+  try {
+    if (navigator.locks) return await navigator.locks.request('polka.shop', () => write());
+    return write();
+  } catch {
+    return fallback;
+  }
+}
+
 function nextOrderId(orders: readonly Order[]) {
   const ids = new Set(orders.map((order) => order.id));
   const largest = orders.reduce((max, order) => {
@@ -42,28 +51,34 @@ export function ShopProvider({ children }: PropsWithChildren) {
   }
 
   function add(id: string, quantity: number) {
-    const book = booksById.get(id);
-    return book?.inStock ? updateCart(addToCart(readCart(storage), book, quantity)) : 'Книги нет в наличии.';
+    return writeWithLock(() => {
+      const book = booksById.get(id);
+      return book?.inStock ? updateCart(addToCart(readCart(storage), book, quantity)) : 'Книги нет в наличии.';
+    }, SAVE_ERROR);
   }
 
   function change(id: string, quantity: number) {
-    const book = booksById.get(id);
-    return book ? updateCart(changeQuantity(readCart(storage), book, quantity)) : 'Книга недоступна.';
+    return writeWithLock(() => {
+      const book = booksById.get(id);
+      return book ? updateCart(changeQuantity(readCart(storage), book, quantity)) : 'Книга недоступна.';
+    }, SAVE_ERROR);
   }
 
   function remove(id: string) {
-    return updateCart(readCart(storage).filter((line) => line.productId !== id));
+    return writeWithLock(() => updateCart(readCart(storage).filter((line) => line.productId !== id)), SAVE_ERROR);
   }
 
   function placeOrder(customer: Customer) {
-    const previousOrders = readOrders(storage);
-    const order = createOrder(readCart(storage), booksById, customer, nextOrderId(previousOrders), new Date().toISOString());
-    if (!order) return { error: 'Проверьте состав корзины перед оформлением.' };
-    const next = [order, ...previousOrders];
-    if (!saveOrderAndClearCart(storage, next)) return { error: SAVE_ERROR };
-    setOrders(next);
-    setLines([]);
-    return { id: order.id };
+    return writeWithLock(() => {
+      const previousOrders = readOrders(storage);
+      const order = createOrder(readCart(storage), booksById, customer, nextOrderId(previousOrders), new Date().toISOString());
+      if (!order) return { error: 'Проверьте состав корзины перед оформлением.' };
+      const next = [order, ...previousOrders];
+      if (!saveOrderAndClearCart(storage, next)) return { error: SAVE_ERROR };
+      setOrders(next);
+      setLines([]);
+      return { id: order.id };
+    }, { error: SAVE_ERROR });
   }
 
   return <ShopContext.Provider value={{ cart, orders, add, change, remove, placeOrder }}>{children}</ShopContext.Provider>;

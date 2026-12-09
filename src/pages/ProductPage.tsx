@@ -39,8 +39,8 @@ function Product({ book }: { book: Book }) {
                   <option key={count} value={count} disabled={count > remaining}>{count}</option>)}
               </select>
             </label>
-            <button className="button" type="button" disabled={quantity > remaining} onClick={() => {
-              const error = add(book.id, quantity);
+            <button className="button" type="button" disabled={quantity > remaining} onClick={async () => {
+              const error = await add(book.id, quantity);
               setNotice({ text: error ?? 'Книга добавлена в корзину.', error: error !== null });
             }}><ShoppingBag size={18} aria-hidden="true" />В корзину</button>
           </div>

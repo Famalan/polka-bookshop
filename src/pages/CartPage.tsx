@@ -33,13 +33,13 @@ export function CartPage() {
               </div>
               <div className="cart-actions">
                 <select aria-label={'Количество «' + title + '»'} value={quantity} disabled={!book}
-                  onChange={(event) => setError(change(productId, Number(event.target.value)))}>
+                  onChange={async (event) => setError(await change(productId, Number(event.target.value)))}>
                   {Array.from({ length: MAX_QUANTITY }, (_, index) => index + 1).map((count) =>
                     <option key={count} value={count} disabled={!book?.inStock && count > quantity}>{count}</option>)}
                 </select>
                 <strong>{book ? money(lineTotal) : '—'}</strong>
                 <button className="icon-button remove-button" type="button" aria-label={'Удалить «' + title + '»'}
-                  onClick={() => setError(remove(productId))}><Trash2 size={18} aria-hidden="true" /></button>
+                  onClick={async () => setError(await remove(productId))}><Trash2 size={18} aria-hidden="true" /></button>
               </div>
             </li>;
           })}

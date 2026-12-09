@@ -25,8 +25,8 @@ export function CatalogPage() {
     setParams(writeCatalogQuery({ ...filters, ...patch }), { preventScrollReset: true });
   }
 
-  function addBook(book: Book) {
-    const error = add(book.id, 1);
+  async function addBook(book: Book) {
+    const error = await add(book.id, 1);
     setNotice({ text: error ?? `«${book.title}» — в корзине.`, error: error !== null });
   }
 
