@@ -1,6 +1,6 @@
 import { SORTS, type CatalogFilters, type Sort } from '../domain/catalog';
 
-function isSort(value: string | null): value is Sort {
+export function isSort(value: string | null): value is Sort {
   return value !== null && Object.hasOwn(SORTS, value);
 }
 

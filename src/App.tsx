@@ -9,7 +9,7 @@ import { OrderPage, OrdersPage } from './pages/OrdersPage';
 import { ProductPage } from './pages/ProductPage';
 
 export function App() {
-  return <BrowserRouter>
+  return <BrowserRouter useTransitions={false}>
     <ShopProvider>
       <Routes>
         <Route element={<ShopLayout />}>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowDown, Search } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
-import { readCatalogQuery, writeCatalogQuery } from '../app/catalog-query';
+import { isSort, readCatalogQuery, writeCatalogQuery } from '../app/catalog-query';
 import { useShop } from '../app/shop';
 import { BookCard } from '../components/BookCard';
 import { CatalogFilters } from '../components/CatalogFilters';
@@ -59,9 +59,7 @@ export function CatalogPage() {
             <label className="sort-field"><span className="sr-only">Сортировка</span>
               <select value={filters.sort} onChange={(event) => {
                 const sort = event.target.value;
-                const changed = new URLSearchParams(params);
-                changed.set('sort', sort);
-                update({ sort: readCatalogQuery(changed, genres).sort });
+                if (isSort(sort)) update({ sort });
               }}>
                 {Object.entries(SORTS).map(([sort, label]) => <option value={sort} key={sort}>{label}</option>)}
               </select>
