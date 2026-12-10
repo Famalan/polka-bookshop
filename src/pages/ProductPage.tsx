@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { ArrowLeft, ShoppingBag } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
+import { findBook } from '../app/catalog';
 import { useShop } from '../app/shop';
 import { BookPrice, Rating } from '../components/BookCard';
 import { BookCover } from '../components/BookCover';
 import { MissingPage, useTitle } from '../components/Page';
 import { MAX_QUANTITY } from '../domain/cart';
 import type { Book } from '../domain/types';
-import { booksById } from '../storage/catalog';
 
 function Product({ book }: { book: Book }) {
   useTitle(book.title);
@@ -57,7 +57,7 @@ function Product({ book }: { book: Book }) {
 
 export function ProductPage() {
   const { id } = useParams();
-  const book = id === undefined ? undefined : booksById.get(id);
+  const book = findBook(id);
   return book ? <Product key={book.id} book={book} />
     : <MissingPage title="Товар не найден" to="/" label="Перейти в каталог" />;
 }

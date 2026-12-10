@@ -289,7 +289,7 @@ select, input:not([type="checkbox"], [type="radio"], [type="search"]), textarea 
 .form-field label { font-weight: 700; }
 .form-field :is(input, textarea) { width: 100%; }
 .form-field textarea { resize: vertical; }
-.form-field [aria-invalid="true"] { border-color: var(--error); }
+:is(.form-field, .price-filter) [aria-invalid="true"] { border-color: var(--error); }
 .field-error { color: var(--error); font-size: 13px; line-height: 1.35; }
 .radio-options { display: flex; flex-wrap: wrap; gap: 7px 20px; margin-bottom: 12px; }
 .receipt-list li { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }

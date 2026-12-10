@@ -6,6 +6,9 @@ export function CatalogFilters({ filters, genres, update, reset }: {
   update: (patch: Partial<Filters>) => void;
   reset: () => void;
 }) {
+  const invalidRange = filters.minPrice !== undefined && filters.maxPrice !== undefined && filters.minPrice > filters.maxPrice;
+  const priceErrorId = invalidRange ? 'catalog-price-error' : undefined;
+
   function changeGenre(genre: string, checked: boolean) {
     update({ genres: checked ? [...filters.genres, genre] : filters.genres.filter((item) => item !== genre) });
   }
@@ -29,12 +32,13 @@ export function CatalogFilters({ filters, genres, update, reset }: {
       <legend>Цена, ₽</legend>
       <div className="price-filter">
         <label><span>От</span><input aria-label="Цена от" type="number" min="0" step="1" placeholder="0"
+          aria-invalid={invalidRange} aria-describedby={priceErrorId}
           value={filters.minPrice ?? ''} onChange={(event) => update({ minPrice: readInputPrice(event.target.value) })} /></label>
         <label><span>До</span><input aria-label="Цена до" type="number" min="0" step="1" placeholder="Любая"
+          aria-invalid={invalidRange} aria-describedby={priceErrorId}
           value={filters.maxPrice ?? ''} onChange={(event) => update({ maxPrice: readInputPrice(event.target.value) })} /></label>
       </div>
-      {filters.minPrice !== undefined && filters.maxPrice !== undefined && filters.minPrice > filters.maxPrice &&
-        <p className="field-error" role="status">Цена «От» выше цены «До».</p>}
+      {invalidRange && <p id={priceErrorId} className="field-error" role="status">Цена «От» выше цены «До».</p>}
     </fieldset>
     <label className="check-label availability">
       <input type="checkbox" checked={filters.inStock} onChange={(event) => update({ inStock: event.target.checked })} />

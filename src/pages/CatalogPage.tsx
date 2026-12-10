@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { ArrowDown, Search } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
-import { isSort, readCatalogQuery, writeCatalogQuery } from '../app/catalog-query';
+import { getCatalog } from '../app/catalog';
+import { isSort, writeCatalogQuery } from '../app/catalog-query';
 import { useShop } from '../app/shop';
 import { BookCard } from '../components/BookCard';
 import { CatalogFilters } from '../components/CatalogFilters';
 import { bookCount } from '../components/format';
 import { EmptyState, useTitle } from '../components/Page';
-import { selectBooks, SORTS, type CatalogFilters as Filters } from '../domain/catalog';
+import { SORTS, type CatalogFilters as Filters } from '../domain/catalog';
 import type { Book } from '../domain/types';
-import { books, genres } from '../storage/catalog';
 import hero from '../assets/open-book.webp';
 
 export function CatalogPage() {
@@ -17,8 +17,7 @@ export function CatalogPage() {
   const [params, setParams] = useSearchParams();
   const [notice, setNotice] = useState<{ text: string; error: boolean } | null>(null);
   const { add } = useShop();
-  const filters = readCatalogQuery(params, genres);
-  const visible = selectBooks(books, filters);
+  const { filters, genres, totalBooks, visible } = getCatalog(params);
   const reset = () => setParams(new URLSearchParams());
 
   function update(patch: Partial<Filters>) {
@@ -44,7 +43,7 @@ export function CatalogPage() {
     <section className="wrap catalog" id="catalog" aria-labelledby="catalog-heading">
       <div className="catalog-title">
         <h2 id="catalog-heading">Каталог</h2>
-        <span className="inventory">{bookCount(books.length)}</span>
+        <span className="inventory">{bookCount(totalBooks)}</span>
       </div>
       <div className="catalog-layout">
         <CatalogFilters filters={filters} genres={genres} update={update} reset={reset} />
