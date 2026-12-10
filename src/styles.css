@@ -240,7 +240,7 @@ select, input:not([type="checkbox"], [type="radio"], [type="search"]), textarea 
 .product-specs dd { margin-top: 4px; font-weight: 700; }
 .product-actions { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
 .product-actions label { display: grid; gap: 5px; font-size: 14px; }
-.product-actions select, .cart-actions select { min-height: 44px; min-width: 65px; }
+.product-actions select { min-height: 44px; min-width: 65px; }
 .product-description { margin-top: 22px; }
 .product-description p { margin-top: 7px; max-width: 58ch; line-height: 1.55; }
 
@@ -263,6 +263,18 @@ select, input:not([type="checkbox"], [type="radio"], [type="search"]), textarea 
 .cart-copy p { margin-top: 4px; font-size: 14px; }
 .cart-actions { display: flex; align-items: center; gap: 10px; }
 .cart-actions strong { white-space: nowrap; text-align: right; min-width: 66px; }
+.quantity-stepper { display: grid; grid-template-columns: 44px 34px 44px; align-items: stretch; border: 1px solid var(--blue); }
+.quantity-button { display: grid; place-items: center; min-height: 44px; border: 0; background: var(--white); color: var(--blue); }
+.quantity-button:hover:not(:disabled) { background: var(--blue); color: var(--white); }
+.quantity-button:disabled { color: #777589; background: var(--paper); }
+.quantity-value { display: grid; place-items: center; border-inline: 1px solid var(--blue); color: var(--blue); font: 700 16px var(--mono); }
+.quantity-value [data-direction="increase"] { --quantity-offset: 7px; }
+.quantity-value [data-direction="decrease"] { --quantity-offset: -7px; }
+.quantity-value [data-direction] { animation: quantity-step 170ms ease-out; }
+@keyframes quantity-step {
+  from { opacity: .35; transform: translateY(var(--quantity-offset)); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .summary-panel, .form-panel { border: 1px solid var(--line); background: var(--white); padding: 19px; }
 .summary-panel { border-top: 3px solid var(--blue); }
 .summary-panel h2, .form-panel h2, .fulfillment legend { color: var(--blue); font-weight: 800; font-size: 23px; margin-bottom: 14px; }
@@ -349,4 +361,5 @@ select, input:not([type="checkbox"], [type="radio"], [type="search"]), textarea 
 }
 @media (prefers-reduced-motion: reduce) {
   .book-jacket { transition: none; }
+  .quantity-value [data-direction] { animation: none; }
 }

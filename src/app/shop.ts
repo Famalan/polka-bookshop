@@ -6,7 +6,7 @@ export type Shop = {
   cart: ReturnType<typeof summarizeCart>;
   orders: readonly Order[];
   add: (id: string, quantity: number) => Promise<string | null>;
-  change: (id: string, quantity: number) => Promise<string | null>;
+  adjust: (id: string, step: -1 | 1) => Promise<string | null>;
   remove: (id: string) => Promise<string | null>;
   placeOrder: (customer: Customer) => Promise<{ id: string } | { error: string }>;
 };

@@ -57,10 +57,13 @@ export function ShopProvider({ children }: PropsWithChildren) {
     }, SAVE_ERROR);
   }
 
-  function change(id: string, quantity: number) {
+  function adjust(id: string, step: -1 | 1) {
     return writeWithLock(() => {
       const book = booksById.get(id);
-      return book ? updateCart(changeQuantity(readCart(storage), book, quantity)) : 'Книга недоступна.';
+      const current = readCart(storage);
+      const line = current.find((item) => item.productId === id);
+      if (!book || !line) return 'Книга недоступна.';
+      return updateCart(changeQuantity(current, book, line.quantity + step));
     }, SAVE_ERROR);
   }
 
@@ -81,5 +84,5 @@ export function ShopProvider({ children }: PropsWithChildren) {
     }, { error: SAVE_ERROR });
   }
 
-  return <ShopContext.Provider value={{ cart, orders, add, change, remove, placeOrder }}>{children}</ShopContext.Provider>;
+  return <ShopContext.Provider value={{ cart, orders, add, adjust, remove, placeOrder }}>{children}</ShopContext.Provider>;
 }

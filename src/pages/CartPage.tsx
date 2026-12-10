@@ -3,14 +3,14 @@ import { ArrowRight, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useShop } from '../app/shop';
 import { BookCover } from '../components/BookCover';
+import { CartQuantity } from '../components/CartQuantity';
 import { money } from '../components/format';
 import { OrderTotals } from '../components/OrderTotals';
 import { EmptyState, PageHeading, useTitle } from '../components/Page';
-import { MAX_QUANTITY } from '../domain/cart';
 
 export function CartPage() {
   useTitle('Корзина');
-  const { cart, change, remove } = useShop();
+  const { cart, adjust, remove } = useShop();
   const [error, setError] = useState<string | null>(null);
 
   return <div className="wrap page">
@@ -32,11 +32,8 @@ export function CartPage() {
                 {book && !book.inStock && <p className="out-of-stock">Нет в наличии</p>}
               </div>
               <div className="cart-actions">
-                <select aria-label={'Количество «' + title + '»'} value={quantity} disabled={!book}
-                  onChange={async (event) => setError(await change(productId, Number(event.target.value)))}>
-                  {Array.from({ length: MAX_QUANTITY }, (_, index) => index + 1).map((count) =>
-                    <option key={count} value={count} disabled={!book?.inStock && count > quantity}>{count}</option>)}
-                </select>
+                <CartQuantity title={title} quantity={quantity} available={book?.inStock === true}
+                  canReduce={book !== undefined} adjust={async (step) => setError(await adjust(productId, step))} />
                 <strong>{book ? money(lineTotal) : '—'}</strong>
                 <button className="icon-button remove-button" type="button" aria-label={'Удалить «' + title + '»'}
                   onClick={async () => setError(await remove(productId))}><Trash2 size={18} aria-hidden="true" /></button>
