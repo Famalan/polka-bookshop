@@ -2,9 +2,10 @@ export type Book = Readonly<{
   id: string;
   title: string;
   author: string;
-  genre: string;
+  genres: readonly string[];
+  cover: string;
   price: number;
-  oldPrice?: number;
+  oldPrice: number | null;
   rating: number;
   year: number;
   pages: number;

@@ -6,11 +6,11 @@ import { EMPTY_CUSTOMER_FORM, validateCustomer } from './customer';
 import type { Book } from './types';
 
 const book: Book = {
-  id: 'one', title: 'Ёлка', author: 'Анна Волкова', genre: 'Проза',
+  id: 'one', title: 'Ёлка', author: 'Анна Волкова', genres: ['Проза'], cover: '/covers/eye.webp',
   price: 800, oldPrice: 1000, rating: 4.5, pages: 120, year: 2000, inStock: true, description: 'Описание',
 };
 const unavailable: Book = { ...book, id: 'two', price: 700, title: 'Зима', inStock: false };
-const inStock: Book = { ...book, id: 'three', price: 600, title: 'Весна', genre: 'Классика', rating: 4.8, year: 2007 };
+const inStock: Book = { ...book, id: 'three', price: 600, title: 'Весна', genres: ['Классика'], rating: 4.8, year: 2007 };
 const catalog = new Map([book, unavailable, inStock].map((item) => [item.id, item]));
 const cart = [{ productId: book.id, quantity: 2 }];
 const form = { ...EMPTY_CUSTOMER_FORM, name: ' Анна ', email: 'anna@example.ru', phone: '8 (999) 123-45-67' };
@@ -30,6 +30,14 @@ test('жанры, цена и наличие применяются вместе
     minPrice: 600, maxPrice: 800, inStock: true, sort: 'price-asc' });
   assert.deepEqual(result, [inStock, book]);
   assert.deepEqual(input, [book, unavailable, inStock]);
+});
+
+test('книга находится по второму жанру и не дублируется при двух совпадениях', () => {
+  const novel = { ...book, genres: ['Проза', 'Классика'], oldPrice: null };
+  assert.deepEqual(selectBooks([novel], { ...filters, genres: ['Классика'] }), [novel]);
+  assert.deepEqual(selectBooks([novel], { ...filters, genres: ['Классика', 'Проза'] }), [novel]);
+  assert.equal(discountPercent(novel), 0);
+  assert.equal(summarizeCart(cart, new Map([[novel.id, novel]])).totals.discount, 0);
 });
 
 test('все варианты сортировки дают ожидаемый порядок', () => {

@@ -140,8 +140,6 @@ fieldset { margin: 0; padding: 0; min-inline-size: 0; border: 0; }
   --stage: #d6d5ff;
   --jacket: #151416;
   --jacket-text: #fff;
-  --tile-x: 0%;
-  --tile-y: 0%;
 }
 .book-jacket {
   position: relative;
@@ -167,18 +165,16 @@ fieldset { margin: 0; padding: 0; min-inline-size: 0; border: 0; }
   inset: auto 0 0;
   width: 100%;
   aspect-ratio: 1;
-  background-image: url('./assets/cover-art.webp');
-  background-size: 300% 200%;
-  background-position: var(--tile-x) var(--tile-y);
+  object-fit: cover;
   opacity: .9;
   mix-blend-mode: screen;
 }
-.cover-flame { --tile-x: 50%; --stage: #e5e0d7; --jacket: #d54733; }
-.cover-fossil { --tile-x: 100%; --stage: #daddff; --jacket: #e2e8bc; --jacket-text: #19192b; }
-.cover-airplane { --tile-y: 100%; --stage: #ccd7ff; --jacket: #292bbf; }
-.cover-dune { --tile-x: 50%; --tile-y: 100%; --stage: #f5dfb9; --jacket: #502949; }
-.cover-alley { --tile-x: 100%; --tile-y: 100%; --stage: #d4dfd6; --jacket: #173c42; }
-.cover-fossil .jacket-art { mix-blend-mode: multiply; }
+[data-cover="/covers/flame.webp"] { --stage: #e5e0d7; --jacket: #d54733; }
+[data-cover="/covers/fossil.webp"] { --stage: #daddff; --jacket: #e2e8bc; --jacket-text: #19192b; }
+[data-cover="/covers/airplane.webp"] { --stage: #ccd7ff; --jacket: #292bbf; }
+[data-cover="/covers/dune.webp"] { --stage: #f5dfb9; --jacket: #502949; }
+[data-cover="/covers/alley.webp"] { --stage: #d4dfd6; --jacket: #173c42; }
+[data-cover="/covers/fossil.webp"] .jacket-art { mix-blend-mode: multiply; }
 .discount-tag { display: inline-block; background: var(--lime); color: #1d2534; padding: 4px 6px; font: 700 13px var(--mono); white-space: nowrap; }
 .cover-tag { position: absolute; top: 8px; left: 8px; }
 .book-card-body { display: flex; flex: 1; flex-direction: column; padding: 11px; }
@@ -231,7 +227,7 @@ select, input:not([type="checkbox"], [type="radio"], [type="search"]), textarea 
 
 .product-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; gap: clamp(20px, 4vw, 58px); margin-top: 8px; }
 .product-layout > .cover-stage { aspect-ratio: 1.05; }
-.product-meta { display: flex; gap: 13px; align-items: center; margin-bottom: 16px; }
+.product-meta { display: flex; flex-wrap: wrap; gap: 13px; align-items: center; margin-bottom: 16px; }
 .product-author { margin: 8px 0 20px; color: var(--muted); font-size: 21px; }
 .product-info .book-price strong { font-size: 32px; }
 .product-info .book-price del { font-size: 18px; }

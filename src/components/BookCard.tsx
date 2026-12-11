@@ -9,7 +9,7 @@ export function BookPrice({ book, showPercent = false }: { book: Book; showPerce
   const discount = discountPercent(book);
   return <div className="book-price">
     <strong>{money(book.price)}</strong>
-    {book.oldPrice !== undefined && book.oldPrice > book.price && <del>{money(book.oldPrice)}</del>}
+    {book.oldPrice !== null && book.oldPrice > book.price && <del>{money(book.oldPrice)}</del>}
     {showPercent && discount > 0 && <span className="discount-tag">−{discount}%</span>}
   </div>;
 }
@@ -28,7 +28,7 @@ export function BookCard({ book, add }: { book: Book; add: (book: Book) => void 
       {discount > 0 && <span className="discount-tag cover-tag">−{discount}%</span>}
     </Link>
     <div className="book-card-body">
-      <div className="book-meta"><span>{book.genre}</span><Rating book={book} /></div>
+      <div className="book-meta"><span>{book.genres.join(', ')}</span><Rating book={book} /></div>
       <h3><Link to={path}>{book.title}</Link></h3>
       <p className="book-author">{book.author}</p>
       <div className="book-card-action">

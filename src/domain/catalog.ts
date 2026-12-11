@@ -36,7 +36,7 @@ export function selectBooks(books: readonly Book[], filters: CatalogFilters): Bo
   const query = normalize(filters.query.trim());
   return books.filter((book) =>
     (!query || normalize(book.title).includes(query) || normalize(book.author).includes(query)) &&
-    (!filters.genres.length || filters.genres.includes(book.genre)) &&
+    (!filters.genres.length || book.genres.some((genre) => filters.genres.includes(genre))) &&
     (filters.minPrice === undefined || book.price >= filters.minPrice) &&
     (filters.maxPrice === undefined || book.price <= filters.maxPrice) &&
     (!filters.inStock || book.inStock)
@@ -45,6 +45,6 @@ export function selectBooks(books: readonly Book[], filters: CatalogFilters): Bo
 }
 
 export function discountPercent({ oldPrice, price }: Book) {
-  if (oldPrice === undefined || oldPrice <= price) return 0;
+  if (oldPrice === null || oldPrice <= price) return 0;
   return Math.round((oldPrice - price) / oldPrice * 100);
 }

@@ -22,7 +22,7 @@ function Product({ book }: { book: Book }) {
     <div className="product-layout">
       <BookCover book={book} />
       <div className="product-info">
-        <div className="product-meta"><span className="inventory">{book.genre}</span><Rating book={book} /></div>
+        <div className="product-meta">{book.genres.map((genre) => <span className="inventory" key={genre}>{genre}</span>)}<Rating book={book} /></div>
         <h1>{book.title}</h1>
         <p className="product-author">{book.author}</p>
         <BookPrice book={book} showPercent />
